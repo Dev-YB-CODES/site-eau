@@ -1,0 +1,8 @@
+# Publicação na Netlify. As chaves ficam só no painel da Netlify, nunca aqui.
+[build]
+  command = "npm run build"
+  publish = ".next"
+
+[build.environment]
+  NODE_VERSION = "22"
+  NEXT_TELEMETRY_DISABLED = "1"

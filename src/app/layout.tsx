@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Archivo } from "next/font/google";
+import { AvisoDemonstracao } from "@/components/aviso-demonstracao";
 import { enderecoSite, sitePublicado } from "@/lib/site";
 import "./globals.css";
 
@@ -16,7 +17,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="pt-BR" className={`${archivo.variable} antialiased`}>
-      <body className="min-h-dvh">{children}</body>
+      <body className="min-h-dvh">
+        <AvisoDemonstracao />
+        {children}
+      </body>
     </html>
   );
 }

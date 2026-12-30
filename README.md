@@ -43,11 +43,12 @@ O portfólio começa vazio e a página Projetos avisa isso ao visitante. Quando 
 
 ## Publicar sem mensalidade
 
-Só publique depois da aprovação dos textos pela EAU. Confira nos termos da Netlify o uso comercial do plano grátis.
+O plano grátis da Netlify aceita sites comerciais (conferido no contrato em 30/12/2026). São 300 créditos por mês, e cada publicação gasta 15. Se acabarem, o site sai do ar até o mês seguinte.
 
-1. Conecte o repositório do GitHub na Netlify.
-2. Cadastre na Netlify as variáveis do `.env.example`. Em `SITE_URL`, use o endereço `https://...netlify.app`.
-3. Quando o site puder aparecer no Google, acrescente `SITE_PUBLICADO=sim` e publique de novo.
+1. Na Netlify, importe este repositório e escolha o ramo `demonstracao` para publicar. Assim, enviar código à `master` não gasta créditos.
+2. Antes de publicar, cadastre as variáveis do `.env.example`. Marque `SUPABASE_SECRET_KEY` como secreta. Em `SITE_URL`, use o endereço `https://...netlify.app`.
+3. Enquanto `SITE_PUBLICADO` não for `sim`, todas as páginas mostram o aviso de demonstração e pedem para não aparecer no Google.
+4. Quando a EAU aprovar os textos, mude `SITE_PUBLICADO` para `sim` e publique de novo.
 
 O Supabase grátis pausa depois de uma semana sem uso, guarda 1 GB de arquivos e não faz cópia de segurança. Rode `npm run backup` toda semana e use links para plantas pesadas.
 
