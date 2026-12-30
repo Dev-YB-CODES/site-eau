@@ -135,7 +135,7 @@ export default async function Projeto({ params, searchParams }: PageProps<"/pain
           {lista.map((a) => (
             <Item key={a.id} titulo={a.nome}
               detalhe={[CATEGORIA[a.categoria], `revisão ${a.revisao}`, a.perfis?.nome, data(a.criado_em)].filter(Boolean).join(" · ")}
-              lado={<a href={`/painel/arquivos/${a.id}`} className="inline-block py-2 font-semibold underline underline-offset-4">{a.url_externa ? "Abrir link" : "Baixar"}<span className="sr-only"> {a.nome}, revisão {a.revisao}</span></a>}>
+              lado={<a href={`/painel/arquivos/${a.id}`} className="inline-flex min-h-11 items-center border border-tinta bg-papel px-3 font-semibold text-tinta transition-colors hover:bg-laranja">{a.url_externa ? "Abrir link" : "Baixar"}<span className="sr-only"> {a.nome}, revisão {a.revisao}</span></a>}>
               {a.liberado_cliente && <p className="text-sm font-medium text-certo">O cliente pode baixar.</p>}
               {(edita || (participa && a.enviado_por === eu.id)) && (
                 <Abrir texto="Opções">
@@ -148,7 +148,7 @@ export default async function Projeto({ params, searchParams }: PageProps<"/pain
             </Item>
           ))}
         </Lista>
-        <Link href={guardados ? "?#arquivos" : "?guardados=sim#arquivos"} className="mt-2 inline-block py-2 text-sm font-semibold underline underline-offset-4">
+        <Link href={guardados ? "?#arquivos" : "?guardados=sim#arquivos"} className="mt-2 inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4">
           {guardados ? "Voltar aos arquivos" : "Ver arquivos fora da lista"}
         </Link>
         {participa && !guardados && (
@@ -173,8 +173,8 @@ export default async function Projeto({ params, searchParams }: PageProps<"/pain
               <Item key={v.id} titulo={`Visita de ${data(v.data)}`} detalhe={v.perfis?.nome}>
                 <p className="mt-2 max-w-prose break-words whitespace-pre-line">{v.relato}</p>
                 {fotos.length > 0 && (
-                  <ul className="mt-2 flex flex-wrap gap-x-5">
-                    {fotos.map((f) => <li key={f.id}><a href={`/painel/arquivos/${f.id}`} className="inline-block py-2 text-sm font-semibold underline underline-offset-4">Foto {f.nome}</a></li>)}
+                  <ul className="mt-2 flex flex-wrap gap-3">
+                    {fotos.map((f) => <li key={f.id}><a href={`/painel/arquivos/${f.id}`} className="inline-flex min-h-11 items-center border border-tinta bg-papel px-3 text-sm font-semibold text-tinta transition-colors hover:bg-laranja">Foto {f.nome}</a></li>)}
                   </ul>
                 )}
                 {participa && <Abrir texto="Incluir fotos"><EnviarArquivo projeto={id} visita={v.id} preparar={prepararArquivo} concluir={concluirArquivo} /></Abrir>}

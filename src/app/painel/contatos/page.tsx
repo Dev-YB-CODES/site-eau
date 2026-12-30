@@ -30,9 +30,14 @@ export default async function Contatos({ searchParams }: PageProps<"/painel/cont
   return (
     <>
       <Cabecalho titulo="Contatos do site" texto="Mensagens enviadas pelo formulário da página de contato." />
-      <nav aria-label="Filtrar" className="mb-6 flex flex-wrap gap-x-5">
+      <nav aria-label="Filtrar" className="mb-6 flex flex-wrap gap-2">
         {[["", "Em aberto"], ["convertido", "Viraram clientes"], ["arquivado", "Arquivados"]].map(([v, t]) => (
-          <Link key={v} href={v ? `?situacao=${v}` : "/painel/contatos"} aria-current={(situacao ?? "") === v ? "page" : undefined} className="flex min-h-11 items-center font-semibold underline-offset-8 hover:underline aria-[current=page]:underline aria-[current=page]:decoration-laranja aria-[current=page]:decoration-4">
+          <Link
+            key={v}
+            href={v ? `?situacao=${v}` : "/painel/contatos"}
+            aria-current={(situacao ?? "") === v ? "page" : undefined}
+            className="inline-flex min-h-11 items-center border border-tinta bg-white px-4 font-semibold text-tinta transition-colors hover:bg-papel aria-[current=page]:bg-laranja aria-[current=page]:font-bold"
+          >
             {t}
           </Link>
         ))}
@@ -42,8 +47,8 @@ export default async function Contatos({ searchParams }: PageProps<"/painel/cont
           <Item key={c.id} titulo={c.nome} detalhe={`${ASSUNTO[c.assunto]}, ${data(c.criado_em)}`} lado={<Selo forte={c.situacao === "novo"}>{SITUACAO_CONTATO[c.situacao]}</Selo>}>
             <p className="mt-2 max-w-prose break-words whitespace-pre-line">{c.mensagem}</p>
             <p className="mt-2 flex flex-wrap gap-x-5 font-semibold">
-              <a href={`https://wa.me/55${c.telefone}`} className="py-2 underline underline-offset-4">WhatsApp {formatarTelefone(c.telefone)}</a>
-              {c.email && <a href={`mailto:${c.email}`} className="py-2 underline underline-offset-4">{c.email}</a>}
+              <a href={`https://wa.me/55${c.telefone}`} className="inline-flex min-h-11 items-center underline underline-offset-4">WhatsApp {formatarTelefone(c.telefone)}</a>
+              {c.email && <a href={`mailto:${c.email}`} className="inline-flex min-h-11 items-center underline underline-offset-4">{c.email}</a>}
             </p>
             {c.cliente_id ? (
               <div className="mt-2"><BotaoLink tipo="secundario" href={`/painel/clientes/${c.cliente_id}`}>Abrir cliente</BotaoLink></div>

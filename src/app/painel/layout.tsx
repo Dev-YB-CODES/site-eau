@@ -24,19 +24,21 @@ export default async function PainelLayout({ children }: LayoutProps<"/painel">)
     ["/painel/minha-conta", "Minha conta"],
   ];
   return (
-    <div className="min-h-dvh lg:grid lg:grid-cols-[15rem_1fr]">
-      <header className="border-b-4 border-laranja lg:border-r-4 lg:border-b-0">
+    <div className="min-h-dvh bg-papel/35 lg:grid lg:grid-cols-[16rem_1fr]">
+      <header className="border-t-4 border-b-2 border-t-laranja border-b-tinta bg-white lg:border-r-2 lg:border-b-0 lg:border-r-tinta">
         <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 lg:sticky lg:top-0 lg:max-h-dvh lg:flex-col lg:items-stretch lg:overflow-y-auto lg:py-6">
-          <Link href="/painel" aria-label="Início do painel">
-            <Logo altura={56} />
+          <Link href="/painel" aria-label="Início do painel" className="inline-flex min-h-11 items-center lg:border-b lg:border-linha lg:pb-4">
+            <Logo altura={52} />
           </Link>
           <Menu itens={itens} />
-          <div className="hidden border-t border-linha pt-4 text-sm lg:block">
-            <p className="font-semibold">{nome}</p>
+          <div className="hidden border-t-2 border-tinta pt-4 text-sm lg:block">
+            <p className="font-bold text-tinta">{nome}</p>
             <p className="text-grafite">{FUNCOES[funcao]}</p>
           </div>
           <form action={sair} className="max-lg:order-1">
-            <button className="min-h-11 text-sm font-semibold underline underline-offset-4">Sair</button>
+            <button className="inline-flex min-h-11 cursor-pointer items-center border border-tinta bg-white px-3.5 text-sm font-semibold text-tinta transition-colors hover:bg-papel lg:w-full lg:justify-center">
+              Sair
+            </button>
           </form>
         </div>
       </header>

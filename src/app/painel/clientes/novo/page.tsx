@@ -13,7 +13,9 @@ export default async function NovoCliente() {
   return (
     <div className="max-w-3xl">
       <Cabecalho titulo="Novo cliente" volta={["/painel/clientes", "Clientes"]} />
-      <Formulario acao={criarCliente} botao="Salvar cliente"><CamposCliente /></Formulario>
+      <div className="border border-tinta bg-white p-5 sm:p-6">
+        <Formulario acao={criarCliente} botao="Salvar cliente"><CamposCliente /></Formulario>
+      </div>
     </div>
   );
 }

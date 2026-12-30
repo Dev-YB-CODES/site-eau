@@ -52,7 +52,7 @@ export default async function Turma({ params }: PageProps<"/painel/treinamentos/
               const certificado = !i.cancelada && t.situacao === "concluida" && (i.presenca ?? 0) >= 75;
               return (
                 <Item key={i.id} titulo={i.nome} detalhe={[formatarTelefone(i.telefone), i.email, i.presenca !== null && `presença de ${i.presenca}%`].filter(Boolean).join(" · ")}
-                  lado={i.cancelada ? <Selo>Cancelada</Selo> : certificado && <a href={`/painel/treinamentos/certificado/${i.id}`} className="inline-block py-2 font-semibold underline underline-offset-4">Certificado<span className="sr-only"> de {i.nome}</span></a>}>
+                  lado={i.cancelada ? <Selo>Cancelada</Selo> : certificado && <a href={`/painel/treinamentos/certificado/${i.id}`} className="inline-flex min-h-11 items-center border border-tinta bg-papel px-3 font-semibold text-tinta transition-colors hover:bg-laranja">Certificado<span className="sr-only"> de {i.nome}</span></a>}>
                   {edita && (
                     <Abrir texto="Editar">
                       <Formulario acao={salvarInscricao.bind(null, i.id)} botao="Salvar" tipoBotao="secundario">

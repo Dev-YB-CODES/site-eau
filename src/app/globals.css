@@ -20,6 +20,15 @@ body {
   color: var(--color-tinta);
 }
 
+::selection {
+  background: var(--color-laranja);
+  color: var(--color-tinta);
+}
+
+details > summary::-webkit-details-marker {
+  display: none;
+}
+
 :focus-visible {
   outline: 3px solid var(--color-tinta);
   outline-offset: 2px;

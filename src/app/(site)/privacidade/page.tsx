@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { empresa } from "@/lib/empresa";
-import { Topo } from "../blocos";
+import { Chamada, Topo } from "../blocos";
 
 export const metadata: Metadata = { title: "Privacidade" };
 
@@ -15,22 +15,35 @@ const PARTES: [string, string][] = [
 export default function Privacidade() {
   return (
     <>
-      <Topo titulo="Política de privacidade" />
-      <div className="mx-auto max-w-6xl space-y-8 px-5 text-lg">
-        {PARTES.map(([t, p]) => (
-          <section key={t} className="max-w-prose">
-            <h2 className="text-xl font-bold">{t}</h2>
-            <p className="mt-2">{p}</p>
+      <Topo etiqueta="LGPD" titulo="Política de privacidade" />
+      <div className="mx-auto max-w-6xl px-5">
+        <div className="divide-y divide-linha border-2 border-tinta bg-white text-lg">
+          {PARTES.map(([t, p], i) => (
+            <section key={t} className="grid gap-3 p-6 sm:p-8 md:grid-cols-[5rem_1fr] md:items-baseline">
+              <span className="inline-block border-l-4 border-laranja pl-2 text-sm font-bold tabular-nums text-grafite">
+                {String(i + 1).padStart(2, "0")}
+              </span>
+              <div className="max-w-prose">
+                <h2 className="text-xl font-bold tracking-tight">{t}</h2>
+                <p className="mt-2 leading-relaxed text-grafite">{p}</p>
+              </div>
+            </section>
+          ))}
+          <section className="grid gap-3 bg-papel p-6 sm:p-8 md:grid-cols-[5rem_1fr] md:items-baseline">
+            <span className="inline-block border-l-4 border-laranja pl-2 text-sm font-bold tabular-nums text-grafite">
+              {String(PARTES.length + 1).padStart(2, "0")}
+            </span>
+            <div className="max-w-prose">
+              <h2 className="text-xl font-bold tracking-tight">Como pedir</h2>
+              <p className="mt-2 leading-relaxed text-grafite">
+                Fale com {empresa.razaoSocial}, CNPJ {empresa.cnpj}, pelo WhatsApp{" "}
+                <a href={empresa.whatsapp[0].url} className="font-semibold text-tinta underline underline-offset-4">{empresa.whatsapp[0].exibicao}</a> ou no endereço {empresa.endereco}.
+              </p>
+            </div>
           </section>
-        ))}
-        <section className="max-w-prose">
-          <h2 className="text-xl font-bold">Como pedir</h2>
-          <p className="mt-2">
-            Fale com {empresa.razaoSocial}, CNPJ {empresa.cnpj}, pelo WhatsApp{" "}
-            <a href={empresa.whatsapp[0].url} className="underline">{empresa.whatsapp[0].exibicao}</a> ou no endereço {empresa.endereco}.
-          </p>
-        </section>
+        </div>
       </div>
+      <Chamada titulo="Dúvidas sobre seus dados? Fale com o escritório." />
     </>
   );
 }

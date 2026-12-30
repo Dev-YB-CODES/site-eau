@@ -25,19 +25,22 @@ export default async function Painel() {
     <div className="space-y-10">
       <Cabecalho titulo={`Olá, ${eu.nome.split(" ")[0]}`} />
       {fatores?.data?.totp.length === 0 && (
-        <p className="border-l-4 border-laranja bg-papel p-4">
-          Você é administrador e entra só com a senha. <Link href="/painel/minha-conta" className="font-semibold underline">Ative a verificação em duas etapas</Link> antes de cadastrar dados reais.
+        <p className="border-y border-r border-l-8 border-tinta border-l-laranja bg-papel p-4">
+          Você é administrador e entra só com a senha. <Link href="/painel/minha-conta" className="font-bold underline underline-offset-4">Ative a verificação em duas etapas</Link> antes de cadastrar dados reais.
         </p>
       )}
       {$ && (
         <Secao titulo="Este mês">
-          <dl className="grid grid-cols-2 gap-px border border-linha bg-linha lg:grid-cols-4">
-            {([["A receber", $.a_receber], ["Recebido", $.recebido], ["Atrasado, no total", $.atrasado], ["Despesas", $.despesas]] as const).map(([k, v]) => (
-              <div key={k} className="bg-white p-4">
-                <dt className="text-sm text-grafite">{k}</dt>
-                <dd className={`mt-1 text-lg font-bold tabular-nums sm:text-2xl ${k.startsWith("Atrasado") && v > 0 ? "text-erro" : ""}`}>{moeda(v)}</dd>
-              </div>
-            ))}
+          <dl className="grid grid-cols-2 gap-px border-2 border-tinta bg-tinta lg:grid-cols-4">
+            {([["A receber", $.a_receber], ["Recebido", $.recebido], ["Atrasado, no total", $.atrasado], ["Despesas", $.despesas]] as const).map(([k, v], i) => {
+              const alerta = k.startsWith("Atrasado") && v > 0;
+              return (
+                <div key={k} className={`border-t-4 bg-white p-4 ${alerta ? "border-t-erro" : i === 0 ? "border-t-laranja" : "border-t-linha"}`}>
+                  <dt className="text-sm text-grafite">{k}</dt>
+                  <dd className={`mt-1 text-lg font-bold tabular-nums sm:text-2xl ${alerta ? "text-erro" : "text-tinta"}`}>{moeda(v)}</dd>
+                </div>
+              );
+            })}
           </dl>
         </Secao>
       )}

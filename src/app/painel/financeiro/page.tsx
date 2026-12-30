@@ -41,13 +41,16 @@ export default async function Financeiro({ searchParams }: PageProps<"/painel/fi
           <Botao tipo="secundario" type="submit">Ver</Botao>
         </form>
       </Cabecalho>
-      <dl className="grid grid-cols-2 gap-px border border-linha bg-linha lg:grid-cols-5">
-        {([["Vence no mês, em aberto", $.a_receber], ["Recebido no mês", $.recebido], ["Despesas do mês", $.despesas], ["Recebido menos despesas", $.recebido - $.despesas], ["Atrasado, no total", $.atrasado]] as const).map(([k, v]) => (
-          <div key={k} className="bg-white p-4 max-lg:last:col-span-2">
-            <dt className="text-sm text-grafite">{k}</dt>
-            <dd className={`mt-1 text-lg font-bold tabular-nums ${v < 0 || (k.startsWith("Atrasado") && v > 0) ? "text-erro" : ""}`}>{moeda(v)}</dd>
-          </div>
-        ))}
+      <dl className="grid grid-cols-2 gap-px border-2 border-tinta bg-tinta lg:grid-cols-5">
+        {([["Vence no mês, em aberto", $.a_receber], ["Recebido no mês", $.recebido], ["Despesas do mês", $.despesas], ["Recebido menos despesas", $.recebido - $.despesas], ["Atrasado, no total", $.atrasado]] as const).map(([k, v], i) => {
+          const alerta = v < 0 || (k.startsWith("Atrasado") && v > 0);
+          return (
+            <div key={k} className={`border-t-4 bg-white p-4 max-lg:last:col-span-2 ${alerta ? "border-t-erro" : i === 0 ? "border-t-laranja" : "border-t-linha"}`}>
+              <dt className="text-sm text-grafite">{k}</dt>
+              <dd className={`mt-1 text-lg font-bold tabular-nums ${alerta ? "text-erro" : "text-tinta"}`}>{moeda(v)}</dd>
+            </div>
+          );
+        })}
       </dl>
       {atrasadas.length > 0 && <Secao titulo="Parcelas atrasadas"><Parcelas l={atrasadas} dia={dia} prefixo="a" /></Secao>}
       <Secao titulo="Parcelas que vencem no mês">

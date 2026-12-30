@@ -28,30 +28,32 @@ export default async function ItemPortfolio({ params }: PageProps<"/painel/site/
       <Cabecalho titulo={p.titulo} volta={["/painel/site", "Conteúdo do site"]} texto={<Selo forte={p.situacao === "publicado"}>{PUBLICACAO[p.situacao]}</Selo>}>
         {p.situacao === "publicado" && <BotaoLink href={`/projetos/${p.slug}`} tipo="secundario">Ver no site</BotaoLink>}
       </Cabecalho>
-      {!edita && <p>Este projeto já foi publicado. Para mudar, fale com o administrador ou o administrativo.</p>}
+      {!edita && <p className="border-y border-r border-l-4 border-tinta border-l-laranja bg-papel p-4">Este projeto já foi publicado. Para mudar, fale com o administrador ou o administrativo.</p>}
       {edita && (
-        <Formulario acao={salvarPortfolio.bind(null, id)} botao="Salvar projeto">
-          <div className="grid max-w-3xl gap-5 sm:grid-cols-2">
-            <Campo rotulo="Título" name="titulo" required maxLength={120} defaultValue={p.titulo} />
-            <Campo rotulo="Tipo" name="tipo" required maxLength={80} defaultValue={p.tipo} />
-            <Campo rotulo="Cidade ou bairro" name="local" maxLength={120} defaultValue={p.local ?? ""} />
-            <Campo rotulo="Ano" name="ano" inputMode="numeric" maxLength={4} defaultValue={p.ano ?? ""} />
-            <Campo rotulo="Área em m²" name="area_m2" inputMode="decimal" defaultValue={p.area_m2?.toLocaleString("pt-BR") ?? ""} />
-            <Campo rotulo="Link do modelo em 3D" name="link_3d" type="url" maxLength={500} defaultValue={p.link_3d ?? ""} ajuda="Se houver um modelo navegável publicado em outro site." />
-            <div className="sm:col-span-2"><AreaTexto rotulo="Texto" name="descricao" rows={6} maxLength={6000} defaultValue={p.descricao ?? ""} /></div>
-            <Marcar rotulo="Mostrar primeiro na página inicial" name="destaque" value="sim" defaultChecked={p.destaque} />
-            {escritorio && <Selecao rotulo="Situação" name="situacao" opcoes={PUBLICACAO} defaultValue={p.situacao} />}
-          </div>
-        </Formulario>
+        <div className="max-w-3xl border border-tinta bg-white p-5 sm:p-6">
+          <Formulario acao={salvarPortfolio.bind(null, id)} botao="Salvar projeto">
+            <div className="grid gap-5 sm:grid-cols-2">
+              <Campo rotulo="Título" name="titulo" required maxLength={120} defaultValue={p.titulo} />
+              <Campo rotulo="Tipo" name="tipo" required maxLength={80} defaultValue={p.tipo} />
+              <Campo rotulo="Cidade ou bairro" name="local" maxLength={120} defaultValue={p.local ?? ""} />
+              <Campo rotulo="Ano" name="ano" inputMode="numeric" maxLength={4} defaultValue={p.ano ?? ""} />
+              <Campo rotulo="Área em m²" name="area_m2" inputMode="decimal" defaultValue={p.area_m2?.toLocaleString("pt-BR") ?? ""} />
+              <Campo rotulo="Link do modelo em 3D" name="link_3d" type="url" maxLength={500} defaultValue={p.link_3d ?? ""} ajuda="Se houver um modelo navegável publicado em outro site." />
+              <div className="sm:col-span-2"><AreaTexto rotulo="Texto" name="descricao" rows={6} maxLength={6000} defaultValue={p.descricao ?? ""} /></div>
+              <Marcar rotulo="Mostrar primeiro na página inicial" name="destaque" value="sim" defaultChecked={p.destaque} />
+              {escritorio && <Selecao rotulo="Situação" name="situacao" opcoes={PUBLICACAO} defaultValue={p.situacao} />}
+            </div>
+          </Formulario>
+        </div>
       )}
       <Secao titulo="Imagens">
         <div className="grid gap-10 xl:grid-cols-[1fr_22rem]">
-          {p.portfolio_imagens.length === 0 && <p className="text-grafite">Nenhuma imagem ainda.</p>}
-          <ul className="grid gap-8 sm:grid-cols-2">
+          {p.portfolio_imagens.length === 0 && <p className="border border-linha border-l-4 border-l-tinta bg-papel px-4 py-6 text-grafite">Nenhuma imagem ainda.</p>}
+          <ul className="grid gap-6 sm:grid-cols-2">
             {p.portfolio_imagens.map((i) => (
-              <li key={i.id} className="space-y-4">
+              <li key={i.id} className="space-y-4 border border-tinta bg-white p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element -- já reduzida no envio */}
-                <img src={urlImagem(i.caminho)} alt={i.descricao} loading="lazy" className="aspect-4/3 w-full bg-papel object-cover" />
+                <img src={urlImagem(i.caminho)} alt={i.descricao} loading="lazy" className="aspect-4/3 w-full border border-linha bg-papel object-cover" />
                 {edita && (
                   <>
                     <Formulario acao={salvarImagem.bind(null, i.id)} botao="Salvar imagem" tipoBotao="secundario">

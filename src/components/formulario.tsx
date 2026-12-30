@@ -5,13 +5,13 @@ import type { Estado } from "@/lib/validacao";
 import { LinkParaCopiar } from "./link-para-copiar";
 
 const campo =
-  "block w-full min-h-11 border border-cinza bg-white px-3 text-base text-tinta file:mr-3 file:font-semibold aria-invalid:border-erro [&[type=file]]:py-2";
+  "block w-full min-h-11 border border-tinta bg-white px-3.5 text-base text-tinta transition-colors focus:bg-papel/40 file:mr-3 file:border-0 file:bg-papel file:px-3 file:py-1.5 file:text-sm file:font-semibold file:text-tinta aria-invalid:border-2 aria-invalid:border-erro [&[type=file]]:py-2";
 
 export function Campo({ rotulo, ajuda, ...props }: { rotulo: string; ajuda?: string } & ComponentProps<"input">) {
   const id = props.id ?? props.name;
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-semibold">
+      <label htmlFor={id} className="block text-sm font-bold text-tinta">
         {rotulo}
       </label>
       <input {...props} id={id} aria-describedby={ajuda ? `${id}-ajuda` : undefined} className={campo} />
@@ -28,7 +28,7 @@ export function Selecao({ rotulo, opcoes, ...props }: { rotulo: string; opcoes: 
   const id = props.id ?? props.name;
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-semibold">
+      <label htmlFor={id} className="block text-sm font-bold text-tinta">
         {rotulo}
       </label>
       <select {...props} id={id} className={campo}>
@@ -46,7 +46,7 @@ export function AreaTexto({ rotulo, ajuda, ...props }: { rotulo: string; ajuda?:
   const id = props.id ?? props.name;
   return (
     <div className="space-y-1.5">
-      <label htmlFor={id} className="block text-sm font-semibold">
+      <label htmlFor={id} className="block text-sm font-bold text-tinta">
         {rotulo}
       </label>
       <textarea rows={4} {...props} id={id} aria-describedby={ajuda ? `${id}-ajuda` : undefined} className={`${campo} py-2.5`} />
@@ -61,15 +61,15 @@ export function AreaTexto({ rotulo, ajuda, ...props }: { rotulo: string; ajuda?:
 
 export function Marcar({ rotulo, ...props }: { rotulo: string } & ComponentProps<"input">) {
   return (
-    <label className="flex min-h-11 items-center gap-3 font-medium">
-      <input {...props} type="checkbox" className="size-5 accent-tinta" />
+    <label className="flex min-h-11 cursor-pointer items-center gap-3 font-medium text-tinta">
+      <input {...props} type="checkbox" className="size-5 shrink-0 border border-tinta accent-tinta" />
       {rotulo}
     </label>
   );
 }
 
 const estilos = {
-  principal: "bg-laranja text-tinta hover:bg-laranja-escuro",
+  principal: "border border-tinta bg-laranja text-tinta hover:bg-laranja-escuro",
   secundario: "border border-tinta bg-white text-tinta hover:bg-papel",
 };
 
@@ -77,7 +77,7 @@ export function Botao({ tipo = "principal", ...props }: { tipo?: keyof typeof es
   return (
     <button
       {...props}
-      className={`min-h-11 px-5 text-base font-semibold disabled:cursor-wait disabled:opacity-60 ${estilos[tipo]}`}
+      className={`inline-flex min-h-11 cursor-pointer items-center justify-center px-5 text-base font-bold transition-colors disabled:cursor-wait disabled:opacity-60 ${estilos[tipo]}`}
     />
   );
 }
@@ -118,8 +118,8 @@ export function Formulario({
         {enviando ? "Aguarde…" : botao}
       </Botao>
       <div aria-live="polite" className="empty:hidden">
-        {!enviando && estado.erro && <p className="border-l-4 border-erro pl-3 font-medium text-erro">{estado.erro}</p>}
-        {!enviando && estado.ok && <p className="border-l-4 border-certo pl-3 font-medium text-certo">{estado.ok}</p>}
+        {!enviando && estado.erro && <p className="border border-erro border-l-4 bg-papel px-3.5 py-2.5 font-medium text-erro">{estado.erro}</p>}
+        {!enviando && estado.ok && <p className="border border-certo border-l-4 bg-papel px-3.5 py-2.5 font-medium text-certo">{estado.ok}</p>}
         {estado.link && <LinkParaCopiar key={estado.link} link={estado.link} />}
       </div>
     </form>

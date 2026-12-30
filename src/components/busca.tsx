@@ -5,7 +5,7 @@ type Filtro = { nome: string; rotulo: string; valor: string; opcoes: Record<stri
 /** Busca e filtros pela URL (funciona sem JavaScript e dá para guardar o endereço). */
 export function Busca({ q, rotulo, filtros = [] }: { q?: string; rotulo?: string; filtros?: Filtro[] }) {
   return (
-    <form className="mb-6 flex flex-wrap items-end gap-3">
+    <form className="mb-6 flex flex-wrap items-end gap-3 border border-tinta bg-papel p-4">
       {rotulo && (
         <div className="min-w-0 flex-1 basis-64">
           <Campo rotulo={rotulo} name="q" type="search" defaultValue={q} maxLength={100} />

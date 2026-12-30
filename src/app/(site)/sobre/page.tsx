@@ -7,20 +7,23 @@ export const metadata: Metadata = { title: "Sobre", description: `Escritório de
 export default function Sobre() {
   return (
     <>
-      <Topo titulo={`Um escritório de Barreiras, no trabalho desde ${empresa.desde}.`} />
+      <Topo etiqueta="História e cadastro" titulo={`Um escritório de Barreiras, no trabalho desde ${empresa.desde}.`} />
       <div className="mx-auto grid max-w-6xl gap-10 px-5 md:grid-cols-2">
-        <div className="max-w-prose space-y-4 text-lg">
+        <div className="max-w-prose space-y-5 text-lg leading-relaxed">
           <p>A EAU reúne arquitetura, engenharia e treinamentos no mesmo lugar. Foi fundada em {empresa.desde} e, desde então, já fez milhares de projetos.</p>
           <p>Quem procura o escritório resolve com a mesma equipe o projeto, os desenhos técnicos e o acompanhamento da obra.</p>
         </div>
-        <dl className="border-t border-tinta">
-          {[["Fundação", String(empresa.desde)], ["Razão social", empresa.razaoSocial], ["CNPJ", empresa.cnpj], ["Endereço", empresa.endereco]].map(([k, v]) => (
-            <div key={k} className="grid gap-1 border-b border-linha py-4 sm:grid-cols-[9rem_1fr]">
-              <dt className="text-grafite">{k}</dt>
-              <dd className="font-medium">{v}</dd>
-            </div>
-          ))}
-        </dl>
+        <div className="self-start border-x-2 border-b-2 border-t-4 border-tinta border-t-laranja bg-papel p-6">
+          <h2 className="mb-4 border-b-2 border-tinta pb-2.5 text-lg font-bold tracking-tight">Dados do escritório</h2>
+          <dl className="divide-y divide-linha">
+            {[["Fundação", String(empresa.desde)], ["Razão social", empresa.razaoSocial], ["CNPJ", empresa.cnpj], ["Endereço", empresa.endereco]].map(([k, v]) => (
+              <div key={k} className="grid gap-1 py-3.5 sm:grid-cols-[8.5rem_1fr]">
+                <dt className="text-sm text-grafite">{k}</dt>
+                <dd className="font-semibold text-tinta">{v}</dd>
+              </div>
+            ))}
+          </dl>
+        </div>
       </div>
       <Chamada titulo="Venha conversar sobre a sua obra." />
     </>
