@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { sair } from "@/app/entrar/acoes";
+import { IconeSair } from "@/components/icones";
 import { Logo } from "@/components/porta";
 import { atendeClientes, ehAdministrador, ehEscritorio, FUNCOES } from "@/lib/permissoes";
 import { exigirPerfil } from "@/lib/sessao";
@@ -24,26 +25,32 @@ export default async function PainelLayout({ children }: LayoutProps<"/painel">)
     ["/painel/minha-conta", "Minha conta"],
   ];
   return (
-    <div className="min-h-dvh bg-papel/35 lg:grid lg:grid-cols-[16rem_1fr]">
-      <header className="border-t-4 border-b-2 border-t-laranja border-b-tinta bg-white lg:border-r-2 lg:border-b-0 lg:border-r-tinta">
-        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3 lg:sticky lg:top-0 lg:max-h-dvh lg:flex-col lg:items-stretch lg:overflow-y-auto lg:py-6">
-          <Link href="/painel" aria-label="Início do painel" className="inline-flex min-h-11 items-center lg:border-b lg:border-linha lg:pb-4">
-            <Logo altura={52} />
+    <div className="min-h-dvh bg-papel/45 lg:grid lg:grid-cols-[16.5rem_1fr]">
+      <header className="border-t-[3px] border-b border-t-laranja border-b-linha bg-white lg:border-r lg:border-b-0 lg:border-r-linha">
+        <div className="flex flex-wrap items-center justify-between gap-3 px-5 py-3.5 lg:sticky lg:top-0 lg:max-h-dvh lg:flex-col lg:items-stretch lg:overflow-y-auto lg:px-4 lg:py-6">
+          <Link href="/painel" aria-label="Início do painel" className="inline-flex min-h-11 items-center transition-opacity hover:opacity-80 lg:border-b lg:border-linha lg:px-2 lg:pb-5">
+            <Logo altura={44} />
           </Link>
           <Menu itens={itens} />
-          <div className="hidden border-t-2 border-tinta pt-4 text-sm lg:block">
-            <p className="font-bold text-tinta">{nome}</p>
-            <p className="text-grafite">{FUNCOES[funcao]}</p>
+          <div className="hidden items-center gap-3 border-t border-linha px-2 pt-5 text-sm lg:mt-auto lg:flex">
+            <span aria-hidden="true" className="flex size-9 shrink-0 items-center justify-center bg-tinta text-xs font-semibold text-white">
+              {nome.trim().charAt(0)}
+            </span>
+            <div className="min-w-0">
+              <p className="truncate font-semibold text-tinta">{nome}</p>
+              <p className="truncate text-xs text-grafite">{FUNCOES[funcao]}</p>
+            </div>
           </div>
-          <form action={sair} className="max-lg:order-1">
-            <button className="inline-flex min-h-11 cursor-pointer items-center border border-tinta bg-white px-3.5 text-sm font-semibold text-tinta transition-colors hover:bg-papel lg:w-full lg:justify-center">
+          <form action={sair} className="max-lg:order-1 lg:px-2">
+            <button className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 border border-linha bg-white px-3.5 text-sm font-medium text-tinta transition-colors duration-150 hover:border-tinta hover:bg-papel lg:w-full">
+              <IconeSair className="size-4" />
               Sair
             </button>
           </form>
         </div>
       </header>
-      <main className="w-full max-w-6xl min-w-0 px-5 py-8 lg:px-10">
-        <Suspense fallback={<p className="text-grafite">Carregando…</p>}>{children}</Suspense>
+      <main className="w-full max-w-6xl min-w-0 px-5 py-8 sm:px-8 lg:px-10 lg:py-10">
+        <Suspense fallback={<p className="text-sm text-grafite">Carregando…</p>}>{children}</Suspense>
       </main>
     </div>
   );

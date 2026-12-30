@@ -41,13 +41,13 @@ export default async function Financeiro({ searchParams }: PageProps<"/painel/fi
           <Botao tipo="secundario" type="submit">Ver</Botao>
         </form>
       </Cabecalho>
-      <dl className="grid grid-cols-2 gap-px border-2 border-tinta bg-tinta lg:grid-cols-5">
+      <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {([["Vence no mês, em aberto", $.a_receber], ["Recebido no mês", $.recebido], ["Despesas do mês", $.despesas], ["Recebido menos despesas", $.recebido - $.despesas], ["Atrasado, no total", $.atrasado]] as const).map(([k, v], i) => {
           const alerta = v < 0 || (k.startsWith("Atrasado") && v > 0);
           return (
-            <div key={k} className={`border-t-4 bg-white p-4 max-lg:last:col-span-2 ${alerta ? "border-t-erro" : i === 0 ? "border-t-laranja" : "border-t-linha"}`}>
-              <dt className="text-sm text-grafite">{k}</dt>
-              <dd className={`mt-1 text-lg font-bold tabular-nums ${alerta ? "text-erro" : "text-tinta"}`}>{moeda(v)}</dd>
+            <div key={k} className={`border border-linha border-t-2 bg-white p-5 max-lg:last:sm:col-span-2 ${alerta ? "border-t-erro" : i === 0 ? "border-t-laranja" : "border-t-tinta/30"}`}>
+              <dt className="text-xs font-medium text-grafite">{k}</dt>
+              <dd className={`mt-2 text-xl font-bold tracking-[-0.02em] tabular-nums ${alerta ? "text-erro" : "text-tinta"}`}>{moeda(v)}</dd>
             </div>
           );
         })}

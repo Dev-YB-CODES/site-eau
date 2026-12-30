@@ -17,40 +17,40 @@ export default async function MinhaConta({ searchParams }: PageProps<"/painel/mi
     <div className="space-y-8">
       <Cabecalho titulo="Minha conta" />
       {senha === "recusada" && (
-        <p className="border border-erro border-l-4 bg-papel px-4 py-3 font-medium text-erro">
+        <p className="border border-linha border-l-[3px] border-l-erro bg-papel/60 px-4 py-3 text-sm font-medium text-erro">
           A senha escolhida não foi aceita. Crie outra abaixo antes de sair.
         </p>
       )}
       <div className="grid max-w-4xl gap-6 md:grid-cols-2">
-        <section className="border-x border-b border-t-4 border-tinta border-t-papel bg-white p-5 sm:p-6">
-          <h2 className="mb-5 border-b border-tinta pb-2.5 text-xl font-bold tracking-tight">Contato</h2>
+        <section className="border border-linha border-t-2 border-t-tinta/30 bg-white p-6">
+          <h2 className="mb-5 border-b border-linha pb-3 text-lg font-semibold tracking-[-0.015em] text-tinta">Contato</h2>
           <Formulario acao={salvarContato} botao="Salvar contato">
             <Campo rotulo="Nome completo" name="nome" defaultValue={perfil.nome} required maxLength={120} autoComplete="name" />
             <Campo rotulo="Telefone com DDD" name="telefone" type="tel" defaultValue={formatarTelefone(perfil.telefone)} autoComplete="tel-national" />
           </Formulario>
         </section>
-        <section className="border-x border-b border-t-4 border-tinta border-t-papel bg-white p-5 sm:p-6">
-          <h2 className="mb-5 border-b border-tinta pb-2.5 text-xl font-bold tracking-tight">Senha</h2>
+        <section className="border border-linha border-t-2 border-t-tinta/30 bg-white p-6">
+          <h2 className="mb-5 border-b border-linha pb-3 text-lg font-semibold tracking-[-0.015em] text-tinta">Senha</h2>
           <Formulario acao={trocarSenha} botao="Trocar senha">
             <Campo rotulo="Nova senha" name="senha" type="password" required minLength={10} autoComplete="new-password" ajuda="Pelo menos 10 caracteres. Outros aparelhos serão desconectados." />
             <Campo rotulo="Repita a senha" name="confirmacao" type="password" required autoComplete="new-password" />
           </Formulario>
         </section>
-        <section className="border-x border-b border-t-4 border-tinta border-t-papel bg-white p-5 sm:p-6">
-          <h2 className="mb-5 border-b border-tinta pb-2.5 text-xl font-bold tracking-tight">Verificação em duas etapas</h2>
+        <section className="border border-linha border-t-2 border-t-laranja bg-white p-6">
+          <h2 className="mb-5 border-b border-linha pb-3 text-lg font-semibold tracking-[-0.015em] text-tinta">Verificação em duas etapas</h2>
           {fatores?.totp.length ? (
-            <p>Ativa. O painel pede o código do celular a cada novo login. Se trocar de aparelho, peça a um administrador para remover e ative de novo.</p>
+            <p className="text-sm leading-relaxed text-grafite">Ativa. O painel pede o código do celular a cada novo login. Se trocar de aparelho, peça a um administrador para remover e ative de novo.</p>
           ) : (
             <AtivarDuasEtapas />
           )}
         </section>
-        <section className="border-x border-b border-t-4 border-tinta border-t-papel bg-white p-5 sm:p-6">
-          <h2 className="mb-5 border-b border-tinta pb-2.5 text-xl font-bold tracking-tight">Seu acesso como {FUNCOES[perfil.funcao].toLowerCase()}</h2>
+        <section className="border border-linha border-t-2 border-t-tinta/30 bg-white p-6">
+          <h2 className="mb-5 border-b border-linha pb-3 text-lg font-semibold tracking-[-0.015em] text-tinta">Seu acesso como {FUNCOES[perfil.funcao].toLowerCase()}</h2>
           <dl className="divide-y divide-linha border-t border-linha">
             {(Object.keys(AREAS) as Area[]).map((area) => (
-              <div key={area} className="flex justify-between gap-6 py-2.5">
-                <dt className="font-semibold">{AREAS[area]}</dt>
-                <dd>{TEXTO_NIVEL[PERMISSOES[perfil.funcao][area]]}</dd>
+              <div key={area} className="flex justify-between gap-6 py-3 text-sm">
+                <dt className="font-semibold text-tinta">{AREAS[area]}</dt>
+                <dd className="text-grafite">{TEXTO_NIVEL[PERMISSOES[perfil.funcao][area]]}</dd>
               </div>
             ))}
           </dl>

@@ -22,7 +22,7 @@ export default async function NovoProjeto({ searchParams }: PageProps<"/painel/p
           <BotaoLink href="/painel/clientes/novo">Novo cliente</BotaoLink>
         </div>
       ) : (
-        <div className="border border-tinta bg-white p-5 sm:p-6">
+        <div className="border border-linha bg-white p-6">
           <Formulario acao={criarProjeto} botao="Criar projeto">
             <CamposProjeto clientes={Object.fromEntries(clientes)} tipos={tipos} tecnicos={tecnicos} cliente={cliente} />
           </Formulario>

@@ -12,33 +12,35 @@ export default async function Treinamentos() {
   return (
     <>
       <Topo etiqueta="Capacitação técnica" titulo="Treinamentos" texto={cursos.length ? "Os cursos do escritório e as próximas turmas." : undefined} />
-      <div className="mx-auto max-w-6xl space-y-8 px-5">
+      <div className="mx-auto max-w-6xl space-y-8 px-5 sm:px-8">
         {cursos.length === 0 && (
-          <div className="max-w-2xl space-y-5 border-2 border-tinta border-l-8 border-l-laranja bg-papel p-6 text-lg sm:p-10">
-            <p>A próxima agenda ainda não foi publicada. Diga qual assunto interessa a você ou à sua empresa e avisamos quando houver turma.</p>
+          <div className="max-w-2xl space-y-6 border border-linha border-l-[3px] border-l-laranja bg-papel/45 p-8 sm:p-12">
+            <p className="text-lg leading-relaxed text-tinta">
+              A próxima agenda ainda não foi publicada. Diga qual assunto interessa a você ou à sua empresa e avisamos quando houver turma.
+            </p>
             <BotaoLink href="/contato?assunto=treinamento" tipo="secundario">Quero ser avisado</BotaoLink>
           </div>
         )}
         {cursos.map((c) => (
-          <article key={c.id} className="grid gap-8 border-2 border-tinta bg-white p-6 sm:p-8 md:grid-cols-2 md:gap-10">
+          <article key={c.id} className="grid gap-8 border border-linha border-t-2 border-t-tinta bg-white p-7 sm:p-10 md:grid-cols-2 md:gap-12">
             <div>
-              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b-2 border-tinta pb-3">
-                <h2 className="text-2xl font-bold tracking-tight sm:text-3xl">{c.titulo}</h2>
-                <span className="border border-tinta bg-papel px-3 py-1 text-sm font-bold whitespace-nowrap">{c.carga_horaria} horas</span>
+              <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-linha pb-4">
+                <h2 className="text-2xl font-semibold tracking-[-0.02em] text-tinta sm:text-3xl">{c.titulo}</h2>
+                <span className="border border-linha bg-papel px-3 py-1 text-xs font-semibold whitespace-nowrap text-grafite">{c.carga_horaria} horas</span>
               </div>
-              <p className="mt-4 text-lg">{c.resumo}</p>
+              <p className="mt-5 text-lg leading-relaxed text-tinta/90">{c.resumo}</p>
               {c.descricao && <div className="mt-4"><Paragrafos texto={c.descricao} /></div>}
             </div>
             <div className="flex flex-col justify-between">
               <div>
-                <h3 className="border-b border-tinta pb-2 text-xl font-bold tracking-tight">Próximas turmas</h3>
-                {c.turmas.length === 0 && <p className="mt-3 text-grafite">Sem turma marcada.</p>}
+                <h3 className="border-b border-linha pb-3 text-lg font-semibold tracking-[-0.015em] text-tinta">Próximas turmas</h3>
+                {c.turmas.length === 0 && <p className="mt-4 text-sm text-grafite">Sem turma marcada.</p>}
                 <ul className="mt-4 space-y-3">
                   {c.turmas.map((t) => (
-                    <li key={t.id} className="border border-linha border-l-4 border-l-laranja bg-papel p-4">
-                      <p className="font-bold">{t.inicio === t.fim ? data(t.inicio) : `${data(t.inicio)} a ${data(t.fim)}`}</p>
-                      <p>{[t.horario, t.local].filter(Boolean).join(", ")}</p>
-                      {t.instrutor && <p className="text-sm text-grafite">Com {t.instrutor}</p>}
+                    <li key={t.id} className="border-l-2 border-l-laranja bg-papel/55 px-4 py-3.5">
+                      <p className="font-semibold text-tinta">{t.inicio === t.fim ? data(t.inicio) : `${data(t.inicio)} a ${data(t.fim)}`}</p>
+                      <p className="text-sm text-tinta/85">{[t.horario, t.local].filter(Boolean).join(", ")}</p>
+                      {t.instrutor && <p className="mt-0.5 text-sm text-grafite">Com {t.instrutor}</p>}
                     </li>
                   ))}
                 </ul>

@@ -23,7 +23,7 @@ async function Senha({ searchParams }: Pick<PageProps<"/convite">, "searchParams
   if (typeof codigo !== "string" || typeof tipo !== "string")
     return <p>Este link está incompleto. Peça outro ao administrador da EAU.</p>;
   return (
-    <Formulario acao={definirSenha} botao="Salvar senha e entrar">
+    <Formulario acao={definirSenha} botao="Salvar senha e entrar" larguraTotal>
       <input type="hidden" name="codigo" value={codigo} />
       <input type="hidden" name="tipo" value={tipo} />
       <Campo rotulo="Nova senha" name="senha" type="password" autoComplete="new-password" required minLength={10} ajuda="Pelo menos 10 caracteres." />

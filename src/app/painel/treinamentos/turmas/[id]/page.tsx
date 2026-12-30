@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Campo, Formulario, Marcar, Selecao } from "@/components/formulario";
+import { IconeDownload } from "@/components/icones";
 import { Abrir, Cabecalho, Caixa, Ficha, Item, Lista, Selo } from "@/components/tela";
 import { ler } from "@/lib/banco";
 import { atendeClientes, ehEscritorio } from "@/lib/permissoes";
@@ -52,7 +53,7 @@ export default async function Turma({ params }: PageProps<"/painel/treinamentos/
               const certificado = !i.cancelada && t.situacao === "concluida" && (i.presenca ?? 0) >= 75;
               return (
                 <Item key={i.id} titulo={i.nome} detalhe={[formatarTelefone(i.telefone), i.email, i.presenca !== null && `presença de ${i.presenca}%`].filter(Boolean).join(" · ")}
-                  lado={i.cancelada ? <Selo>Cancelada</Selo> : certificado && <a href={`/painel/treinamentos/certificado/${i.id}`} className="inline-flex min-h-11 items-center border border-tinta bg-papel px-3 font-semibold text-tinta transition-colors hover:bg-laranja">Certificado<span className="sr-only"> de {i.nome}</span></a>}>
+                  lado={i.cancelada ? <Selo>Cancelada</Selo> : certificado && <a href={`/painel/treinamentos/certificado/${i.id}`} className="inline-flex min-h-11 items-center gap-2 border border-linha bg-papel/60 px-3.5 text-sm font-semibold text-tinta transition-colors duration-150 hover:border-laranja hover:bg-laranja"><IconeDownload className="size-4" />Certificado<span className="sr-only"> de {i.nome}</span></a>}>
                   {edita && (
                     <Abrir texto="Editar">
                       <Formulario acao={salvarInscricao.bind(null, i.id)} botao="Salvar" tipoBotao="secundario">

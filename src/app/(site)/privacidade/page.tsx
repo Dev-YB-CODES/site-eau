@@ -16,28 +16,28 @@ export default function Privacidade() {
   return (
     <>
       <Topo etiqueta="LGPD" titulo="Política de privacidade" />
-      <div className="mx-auto max-w-6xl px-5">
-        <div className="divide-y divide-linha border-2 border-tinta bg-white text-lg">
+      <div className="mx-auto max-w-6xl px-5 sm:px-8">
+        <div className="divide-y divide-linha border-y border-linha">
           {PARTES.map(([t, p], i) => (
-            <section key={t} className="grid gap-3 p-6 sm:p-8 md:grid-cols-[5rem_1fr] md:items-baseline">
-              <span className="inline-block border-l-4 border-laranja pl-2 text-sm font-bold tabular-nums text-grafite">
+            <section key={t} className="grid gap-3 py-8 md:grid-cols-[4rem_1fr] md:items-baseline">
+              <span className="text-xs font-semibold tabular-nums text-grafite">
                 {String(i + 1).padStart(2, "0")}
               </span>
               <div className="max-w-prose">
-                <h2 className="text-xl font-bold tracking-tight">{t}</h2>
-                <p className="mt-2 leading-relaxed text-grafite">{p}</p>
+                <h2 className="text-xl font-semibold tracking-[-0.015em] text-tinta">{t}</h2>
+                <p className="mt-2.5 text-[17px] leading-[1.7] text-grafite">{p}</p>
               </div>
             </section>
           ))}
-          <section className="grid gap-3 bg-papel p-6 sm:p-8 md:grid-cols-[5rem_1fr] md:items-baseline">
-            <span className="inline-block border-l-4 border-laranja pl-2 text-sm font-bold tabular-nums text-grafite">
+          <section className="grid gap-3 bg-papel/45 px-5 py-8 sm:px-8 md:grid-cols-[4rem_1fr] md:items-baseline">
+            <span className="text-xs font-semibold tabular-nums text-grafite">
               {String(PARTES.length + 1).padStart(2, "0")}
             </span>
             <div className="max-w-prose">
-              <h2 className="text-xl font-bold tracking-tight">Como pedir</h2>
-              <p className="mt-2 leading-relaxed text-grafite">
+              <h2 className="text-xl font-semibold tracking-[-0.015em] text-tinta">Como pedir</h2>
+              <p className="mt-2.5 text-[17px] leading-[1.7] text-grafite">
                 Fale com {empresa.razaoSocial}, CNPJ {empresa.cnpj}, pelo WhatsApp{" "}
-                <a href={empresa.whatsapp[0].url} className="font-semibold text-tinta underline underline-offset-4">{empresa.whatsapp[0].exibicao}</a> ou no endereço {empresa.endereco}.
+                <a href={empresa.whatsapp[0].url} className="font-semibold text-tinta underline decoration-laranja decoration-2 underline-offset-4">{empresa.whatsapp[0].exibicao}</a> ou no endereço {empresa.endereco}.
               </p>
             </div>
           </section>
