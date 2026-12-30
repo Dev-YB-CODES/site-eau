@@ -4,6 +4,7 @@ import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EnviarArquivo } from "@/components/envio";
 import { AreaTexto, Campo, Formulario, Selecao } from "@/components/formulario";
+import { IconeDownload } from "@/components/icones";
 import { LigarPasta, PastaDrive } from "@/components/pasta-drive";
 import { Abrir, Cabecalho, Ficha, Item, Lista, parametro, Secao, Selo } from "@/components/tela";
 import { ler } from "@/lib/banco";
@@ -138,7 +139,7 @@ export default async function Projeto({ params, searchParams }: PageProps<"/pain
           {lista.map((a) => (
             <Item key={a.id} titulo={a.nome}
               detalhe={[CATEGORIA[a.categoria], `revisão ${a.revisao}`, a.perfis?.nome, data(a.criado_em)].filter(Boolean).join(" · ")}
-              lado={<a href={`/painel/arquivos/${a.id}`} className="inline-flex min-h-11 items-center border border-tinta bg-papel px-3 font-semibold text-tinta transition-colors hover:bg-laranja">{a.url_externa ? "Abrir link" : "Baixar"}<span className="sr-only"> {a.nome}, revisão {a.revisao}</span></a>}>
+              lado={<a href={`/painel/arquivos/${a.id}`} className="inline-flex min-h-11 items-center gap-2 border border-linha bg-papel/60 px-3.5 text-sm font-semibold text-tinta transition-colors duration-150 hover:border-laranja hover:bg-laranja"><IconeDownload className="size-4" />{a.url_externa ? "Abrir link" : "Baixar"}<span className="sr-only"> {a.nome}, revisão {a.revisao}</span></a>}>
               {a.liberado_cliente && <p className="text-sm font-medium text-certo">O cliente pode baixar.</p>}
               {(edita || (participa && a.enviado_por === eu.id)) && (
                 <Abrir texto="Opções">
@@ -186,7 +187,7 @@ export default async function Projeto({ params, searchParams }: PageProps<"/pain
                 <p className="mt-2 max-w-prose break-words whitespace-pre-line">{v.relato}</p>
                 {fotos.length > 0 && (
                   <ul className="mt-2 flex flex-wrap gap-3">
-                    {fotos.map((f) => <li key={f.id}><a href={`/painel/arquivos/${f.id}`} className="inline-flex min-h-11 items-center border border-tinta bg-papel px-3 text-sm font-semibold text-tinta transition-colors hover:bg-laranja">Foto {f.nome}</a></li>)}
+                    {fotos.map((f) => <li key={f.id}><a href={`/painel/arquivos/${f.id}`} className="inline-flex min-h-11 items-center gap-2 border border-linha bg-papel/60 px-3.5 text-sm font-medium text-tinta transition-colors duration-150 hover:border-laranja hover:bg-laranja"><IconeDownload className="size-4" />Foto {f.nome}</a></li>)}
                   </ul>
                 )}
                 {participa && <Abrir texto="Incluir fotos"><EnviarArquivo projeto={id} visita={v.id} preparar={prepararArquivo} concluir={concluirArquivo} /></Abrir>}

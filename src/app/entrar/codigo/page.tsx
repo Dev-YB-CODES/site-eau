@@ -13,7 +13,7 @@ export default async function Codigo() {
   if (!data) redirect("/entrar");
   return (
     <Porta titulo="Código de verificação" texto="Abra o aplicativo autenticador no celular e digite os 6 números da EAU.">
-      <Formulario acao={conferirCodigo} botao="Entrar">
+      <Formulario acao={conferirCodigo} botao="Entrar" larguraTotal>
         <Campo rotulo="Código" name="codigo" inputMode="numeric" autoComplete="one-time-code" maxLength={7} required autoFocus />
       </Formulario>
       <form action={sair}><button className="mt-5 min-h-11 text-sm font-semibold underline underline-offset-4">Usar outra conta</button></form>

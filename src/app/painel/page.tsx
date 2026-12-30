@@ -25,19 +25,19 @@ export default async function Painel() {
     <div className="space-y-10">
       <Cabecalho titulo={`Olá, ${eu.nome.split(" ")[0]}`} />
       {fatores?.data?.totp.length === 0 && (
-        <p className="border-y border-r border-l-8 border-tinta border-l-laranja bg-papel p-4">
-          Você é administrador e entra só com a senha. <Link href="/painel/minha-conta" className="font-bold underline underline-offset-4">Ative a verificação em duas etapas</Link> antes de cadastrar dados reais.
+        <p className="border border-linha border-l-[3px] border-l-laranja bg-white p-4 text-sm leading-relaxed text-tinta">
+          Você é administrador e entra só com a senha. <Link href="/painel/minha-conta" className="font-semibold underline decoration-laranja decoration-2 underline-offset-4">Ative a verificação em duas etapas</Link> antes de cadastrar dados reais.
         </p>
       )}
       {$ && (
         <Secao titulo="Este mês">
-          <dl className="grid grid-cols-2 gap-px border-2 border-tinta bg-tinta lg:grid-cols-4">
+          <dl className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
             {([["A receber", $.a_receber], ["Recebido", $.recebido], ["Atrasado, no total", $.atrasado], ["Despesas", $.despesas]] as const).map(([k, v], i) => {
               const alerta = k.startsWith("Atrasado") && v > 0;
               return (
-                <div key={k} className={`border-t-4 bg-white p-4 ${alerta ? "border-t-erro" : i === 0 ? "border-t-laranja" : "border-t-linha"}`}>
-                  <dt className="text-sm text-grafite">{k}</dt>
-                  <dd className={`mt-1 text-lg font-bold tabular-nums sm:text-2xl ${alerta ? "text-erro" : "text-tinta"}`}>{moeda(v)}</dd>
+                <div key={k} className={`border border-linha border-t-2 bg-white p-5 ${alerta ? "border-t-erro" : i === 0 ? "border-t-laranja" : "border-t-tinta/30"}`}>
+                  <dt className="text-xs font-medium text-grafite">{k}</dt>
+                  <dd className={`mt-2 text-2xl font-bold tracking-[-0.02em] tabular-nums ${alerta ? "text-erro" : "text-tinta"}`}>{moeda(v)}</dd>
                 </div>
               );
             })}

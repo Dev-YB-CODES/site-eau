@@ -15,6 +15,16 @@
   --font-sans: var(--font-archivo), Arial, Helvetica, sans-serif;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   background: #fff;
   color: var(--color-tinta);
@@ -30,6 +40,6 @@ details > summary::-webkit-details-marker {
 }
 
 :focus-visible {
-  outline: 3px solid var(--color-tinta);
+  outline: 2px solid var(--color-tinta);
   outline-offset: 2px;
 }

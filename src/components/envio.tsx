@@ -48,8 +48,8 @@ async function mandar(url: string, arquivo: File) {
 function Aviso({ estado }: { estado: Estado }) {
   return (
     <div aria-live="polite" className="empty:hidden">
-      {estado.erro && <p className="border border-erro border-l-4 bg-papel px-3.5 py-2.5 font-medium text-erro">{estado.erro}</p>}
-      {estado.ok && <p className="border border-certo border-l-4 bg-papel px-3.5 py-2.5 font-medium text-certo">{estado.ok}</p>}
+      {estado.erro && <p className="border border-linha border-l-[3px] border-l-erro bg-papel/60 px-4 py-3 text-sm font-medium text-erro">{estado.erro}</p>}
+      {estado.ok && <p className="border border-linha border-l-[3px] border-l-certo bg-papel/60 px-4 py-3 text-sm font-medium text-certo">{estado.ok}</p>}
     </div>
   );
 }
@@ -126,8 +126,8 @@ export function EnviarImagem({
     >
       <Campo rotulo="Imagem" name="arquivo" id="imagem-arquivo" type="file" accept="image/*" required ajuda="A primeira imagem da lista vira a capa." />
       <Campo rotulo="O que a imagem mostra" name="descricao" id="imagem-descricao" required maxLength={200} ajuda="Aparece como legenda e é lida por quem não enxerga." />
-      <label className="flex min-h-11 cursor-pointer items-center gap-3 font-medium text-tinta">
-        <input type="checkbox" name="em_3d" value="sim" className="size-5 shrink-0 border border-tinta accent-tinta" /> É uma imagem em 3D, não uma foto
+      <label className="flex min-h-11 cursor-pointer items-center gap-3 text-[15px] font-medium text-tinta select-none">
+        <input type="checkbox" name="em_3d" value="sim" className="size-5 shrink-0 accent-tinta" /> É uma imagem em 3D, não uma foto
       </label>
       <Botao type="submit" disabled={enviando}>{enviando ? "Enviando…" : "Enviar imagem"}</Botao>
       <Aviso estado={estado} />

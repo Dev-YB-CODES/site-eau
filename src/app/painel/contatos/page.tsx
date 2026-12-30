@@ -30,13 +30,13 @@ export default async function Contatos({ searchParams }: PageProps<"/painel/cont
   return (
     <>
       <Cabecalho titulo="Contatos do site" texto="Mensagens enviadas pelo formulário da página de contato." />
-      <nav aria-label="Filtrar" className="mb-6 flex flex-wrap gap-2">
+      <nav aria-label="Filtrar" className="mb-6 flex flex-wrap gap-1 border-b border-linha">
         {[["", "Em aberto"], ["convertido", "Viraram clientes"], ["arquivado", "Arquivados"]].map(([v, t]) => (
           <Link
             key={v}
             href={v ? `?situacao=${v}` : "/painel/contatos"}
             aria-current={(situacao ?? "") === v ? "page" : undefined}
-            className="inline-flex min-h-11 items-center border border-tinta bg-white px-4 font-semibold text-tinta transition-colors hover:bg-papel aria-[current=page]:bg-laranja aria-[current=page]:font-bold"
+            className="inline-flex min-h-11 items-center border-b-2 border-transparent px-3.5 text-sm font-medium text-grafite transition-colors duration-150 hover:text-tinta aria-[current=page]:border-b-laranja aria-[current=page]:font-semibold aria-[current=page]:text-tinta"
           >
             {t}
           </Link>

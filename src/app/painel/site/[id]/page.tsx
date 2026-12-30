@@ -28,9 +28,9 @@ export default async function ItemPortfolio({ params }: PageProps<"/painel/site/
       <Cabecalho titulo={p.titulo} volta={["/painel/site", "Conteúdo do site"]} texto={<Selo forte={p.situacao === "publicado"}>{PUBLICACAO[p.situacao]}</Selo>}>
         {p.situacao === "publicado" && <BotaoLink href={`/projetos/${p.slug}`} tipo="secundario">Ver no site</BotaoLink>}
       </Cabecalho>
-      {!edita && <p className="border-y border-r border-l-4 border-tinta border-l-laranja bg-papel p-4">Este projeto já foi publicado. Para mudar, fale com o administrador ou o administrativo.</p>}
+      {!edita && <p className="border border-linha border-l-[3px] border-l-laranja bg-white p-4 text-sm">Este projeto já foi publicado. Para mudar, fale com o administrador ou o administrativo.</p>}
       {edita && (
-        <div className="max-w-3xl border border-tinta bg-white p-5 sm:p-6">
+        <div className="max-w-3xl border border-linha bg-white p-6">
           <Formulario acao={salvarPortfolio.bind(null, id)} botao="Salvar projeto">
             <div className="grid gap-5 sm:grid-cols-2">
               <Campo rotulo="Título" name="titulo" required maxLength={120} defaultValue={p.titulo} />
@@ -48,10 +48,10 @@ export default async function ItemPortfolio({ params }: PageProps<"/painel/site/
       )}
       <Secao titulo="Imagens">
         <div className="grid gap-10 xl:grid-cols-[1fr_22rem]">
-          {p.portfolio_imagens.length === 0 && <p className="border border-linha border-l-4 border-l-tinta bg-papel px-4 py-6 text-grafite">Nenhuma imagem ainda.</p>}
+          {p.portfolio_imagens.length === 0 && <p className="border border-linha bg-papel/45 px-5 py-8 text-sm text-grafite">Nenhuma imagem ainda.</p>}
           <ul className="grid gap-6 sm:grid-cols-2">
             {p.portfolio_imagens.map((i) => (
-              <li key={i.id} className="space-y-4 border border-tinta bg-white p-4">
+              <li key={i.id} className="space-y-4 border border-linha bg-white p-4">
                 {/* eslint-disable-next-line @next/next/no-img-element -- já reduzida no envio */}
                 <img src={urlImagem(i.caminho)} alt={i.descricao} loading="lazy" className="aspect-4/3 w-full border border-linha bg-papel object-cover" />
                 {edita && (

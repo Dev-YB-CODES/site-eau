@@ -19,7 +19,7 @@ export default async function Importar() {
         <p className="overflow-x-auto bg-papel p-4 font-mono text-sm whitespace-pre">codigo;cliente;tipo;ano;local{"\n"}1995-014;Maria Exemplo;Arquitetura;1995;Caixa 3</p>
         <p>Ano e local podem ficar vazios. Clientes e tipos que ainda não existem são criados. Os projetos entram como concluídos e sem etapas. Se houver qualquer erro, nada é importado.</p>
       </div>
-      <div className="border border-tinta bg-white p-5 sm:p-6">
+      <div className="border border-linha bg-white p-6">
         <Formulario acao={importar} botao="Enviar planilha">
           <Campo rotulo="Planilha CSV" name="planilha" type="file" accept=".csv,text/csv" required ajuda="Até 5.000 linhas por vez." />
           <Marcar rotulo="Importar de verdade (sem marcar, só confere)" name="confirmar" value="sim" />
