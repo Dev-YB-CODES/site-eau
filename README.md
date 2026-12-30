@@ -1,0 +1,50 @@
+# EAU: site e sistema de gestão
+
+Site público e painel interno da EAU Escritório Ltda., em um só projeto Next.js com Supabase.
+
+## Primeira vez
+
+Precisa do [Node.js](https://nodejs.org) 22.12 ou mais novo. No terminal, dentro desta pasta:
+
+1. `npm install`
+2. Em [supabase.com](https://supabase.com/dashboard), crie um projeto na região **South America (São Paulo)**. O plano grátis serve para desenvolver.
+3. No **SQL Editor**, cole e execute os arquivos de `supabase/migrations/`, um por vez, na ordem do nome.
+4. Em **Authentication**, nas configurações de cadastro, desligue a opção que permite novos cadastros. Defina a senha mínima em 10 caracteres e a validade do código de e-mail (Email OTP Expiration) em 86400 segundos, para o link de convite valer 24 horas.
+5. Copie `.env.example` para `.env.local` e preencha com a URL e as chaves do projeto (**Project Settings > API Keys**). Não envie a chave secreta a ninguém.
+6. Crie o primeiro administrador: `npm run criar-admin -- "Seu Nome" voce@exemplo.com`
+7. `npm run dev` e abra o link que o passo 6 mostrou para definir a senha.
+
+Depois, convide a equipe em **Painel > Equipe**. O sistema mostra um link para você enviar a cada pessoa.
+
+Para guardar o histórico do código: `git init`, `git add .` e `git commit -m "Fases 1 a 5"`.
+
+## Comandos
+
+| Comando | Para que serve |
+| --- | --- |
+| `npm run dev` | Desenvolver em http://localhost:3000 |
+| `npm run verificar` | Tipos, lint e testes das regras de acesso |
+| `npm run tipos:banco` | Refazer os tipos do banco depois de criar uma migração |
+| `npm run backup -- "D:\Copias EAU"` | Copiar todos os registros e arquivos para uma pasta |
+| `npm run build` | Conferir a versão de produção |
+| `npm run test:e2e` | Testar no navegador (Edge). Exige um Supabase local, que roda com Docker |
+
+## Portfólio, fotos e 3D
+
+O portfólio começa vazio e a página Projetos avisa isso ao visitante. Quando o material chegar, abra **Painel > Conteúdo do site > Novo projeto do portfólio**, envie as fotos e as imagens em 3D e mude a situação para Publicado. Também há um campo para o link de um modelo em 3D navegável. Não é preciso mexer no código.
+
+## Publicar sem mensalidade
+
+Só publique depois da aprovação dos textos pela EAU. Confira nos termos da Netlify o uso comercial do plano grátis.
+
+1. Conecte o repositório do GitHub na Netlify.
+2. Cadastre na Netlify as variáveis do `.env.example`. Em `SITE_URL`, use o endereço `https://...netlify.app`.
+3. Quando o site puder aparecer no Google, acrescente `SITE_PUBLICADO=sim` e publique de novo.
+
+O Supabase grátis pausa depois de uma semana sem uso, guarda 1 GB de arquivos e não faz cópia de segurança. Rode `npm run backup` toda semana e use links para plantas pesadas.
+
+Se o único administrador perder o celular do código, apague o fator de verificação dele no banco, pelo SQL Editor: `delete from auth.mfa_factors where user_id = (select id from auth.users where email = 'EMAIL');`
+
+## Onde ler mais
+
+- `AGENTS.md` e `.agents/`: regras que o Antigravity segue

@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+/* Cores tiradas do logo da EAU. O laranja tem pouco contraste com o branco:
+   use em fundos com texto preto, linhas e molduras, nunca em texto pequeno. */
+@theme {
+  --color-laranja: #e87e3c;
+  --color-laranja-escuro: #d66a26;
+  --color-tinta: #111111;
+  --color-grafite: #5c5c5c;
+  --color-cinza: #808080;
+  --color-linha: #dcdcdc;
+  --color-papel: #f3f3f2;
+  --color-erro: #a3200d;
+  --color-certo: #1d6b3a;
+  --font-sans: var(--font-archivo), Arial, Helvetica, sans-serif;
+}
+
+body {
+  background: #fff;
+  color: var(--color-tinta);
+}
+
+:focus-visible {
+  outline: 3px solid var(--color-tinta);
+  outline-offset: 2px;
+}
