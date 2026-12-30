@@ -25,7 +25,8 @@ export async function supabaseDaSessao() {
 /**
  * Cliente com a chave secreta: IGNORA as regras do banco.
  * Só para: contas (depois de exigirAdministrador), assinar envio e download de arquivos
- * (depois de ler a linha do arquivo pela sessão) e gravar o formulário de contato do site.
+ * (depois de ler a linha do arquivo pela sessão), gravar o formulário de contato do site
+ * e a conexão com o Google Drive (src/lib/drive.ts).
  */
 export function supabaseAdmin() {
   const chave = process.env.SUPABASE_SECRET_KEY;

@@ -126,6 +126,7 @@ export type Database = {
           ativo: boolean;
           criado_em: string;
           atualizado_em: string;
+          pasta_drive: string | null;
         };
         Insert: {
           id?: string;
@@ -140,6 +141,7 @@ export type Database = {
           ativo?: boolean;
           criado_em?: string;
           atualizado_em?: string;
+          pasta_drive?: string | null;
         };
         Update: {
           id?: string;
@@ -154,6 +156,7 @@ export type Database = {
           ativo?: boolean;
           criado_em?: string;
           atualizado_em?: string;
+          pasta_drive?: string | null;
         };
         Relationships: [];
       };
@@ -281,6 +284,44 @@ export type Database = {
             columns: ["projeto_id"];
             isOneToOne: false;
             referencedRelation: "projetos";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
+      drive_conexao: {
+        Row: {
+          id: number;
+          conta_email: string;
+          chave_cifrada: string;
+          pasta_id: string | null;
+          pasta_nome: string | null;
+          alterado_por: string;
+          atualizado_em: string;
+        };
+        Insert: {
+          id?: number;
+          conta_email: string;
+          chave_cifrada: string;
+          pasta_id?: string | null;
+          pasta_nome?: string | null;
+          alterado_por: string;
+          atualizado_em?: string;
+        };
+        Update: {
+          id?: number;
+          conta_email?: string;
+          chave_cifrada?: string;
+          pasta_id?: string | null;
+          pasta_nome?: string | null;
+          alterado_por?: string;
+          atualizado_em?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "drive_conexao_alterado_por_fkey";
+            columns: ["alterado_por"];
+            isOneToOne: false;
+            referencedRelation: "perfis";
             referencedColumns: ["id"];
           },
         ];
@@ -685,6 +726,7 @@ export type Database = {
           observacoes: string | null;
           criado_em: string;
           atualizado_em: string;
+          pasta_drive: string | null;
         };
         Insert: {
           id?: string;
@@ -704,6 +746,7 @@ export type Database = {
           observacoes?: string | null;
           criado_em?: string;
           atualizado_em?: string;
+          pasta_drive?: string | null;
         };
         Update: {
           id?: string;
@@ -723,6 +766,7 @@ export type Database = {
           observacoes?: string | null;
           criado_em?: string;
           atualizado_em?: string;
+          pasta_drive?: string | null;
         };
         Relationships: [
           {
@@ -1032,6 +1076,7 @@ export type Database = {
       converter_contato: { Args: { p_id: string }; Returns: string };
       excluir_contato: { Args: { p_id: string }; Returns: undefined };
       importar_projetos: { Args: { p_linhas: Json }; Returns: number };
+      importar_pastas_drive: { Args: { p_linhas: Json; p_situacao: Database["public"]["Enums"]["situacao_projeto"] }; Returns: Json };
       aceitar_proposta: {
         Args: { p_id: string; p_tipo: string; p_parcelas: number; p_vencimento: string };
         Returns: string;

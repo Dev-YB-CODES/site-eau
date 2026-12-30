@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { AreaTexto, Campo, Formulario, Selecao } from "@/components/formulario";
-import { Abrir, Cabecalho, Caixa, Item, Lista, Selo } from "@/components/tela";
+import { Abrir, BotaoLink, Cabecalho, Caixa, Item, Lista, Selo } from "@/components/tela";
 import { ler } from "@/lib/banco";
 import { exigirAdministrador } from "@/lib/sessao";
 import { supabaseDaSessao } from "@/lib/supabase/servidor";
@@ -14,7 +14,9 @@ export default async function Configuracoes() {
   const tipos = ler(await (await supabaseDaSessao()).from("tipos_projeto").select("*").order("nome"));
   return (
     <>
-      <Cabecalho titulo="Tipos de projeto" texto="Cada projeto novo nasce com as etapas do seu tipo. Mudar aqui não altera projetos já criados." />
+      <Cabecalho titulo="Tipos de projeto" texto="Cada projeto novo nasce com as etapas do seu tipo. Mudar aqui não altera projetos já criados.">
+        <BotaoLink tipo="secundario" href="/painel/configuracoes/drive">Google Drive</BotaoLink>
+      </Cabecalho>
       <div className="grid gap-10 xl:grid-cols-[1fr_22rem]">
         <Lista vazio="Nenhum tipo cadastrado.">
           {tipos.map((t) => (

@@ -20,6 +20,7 @@ Leia `docs/plano.md` (escopo e fases) e `docs/tarefas.md` (o que fazer agora) an
 - `src/components/tela.tsx`: cabeçalho, listas, seções e paginação.
 - `src/lib/permissoes.ts`: funções e níveis de acesso para montar as telas.
 - `src/lib/validacao.ts`: esquemas Zod dos formulários.
+- `src/lib/drive.ts`: conexão com o Google Drive, só leitura. `src/lib/pastas.ts`: lê código e cliente no nome da pasta.
 - `src/components`: campos, botões, logo.
 - `supabase/migrations`: banco e regras de acesso.
 
@@ -28,7 +29,7 @@ Leia `docs/plano.md` (escopo e fases) e `docs/tarefas.md` (o que fazer agora) an
 1. Textos, tabelas, colunas e nomes do domínio em português do Brasil.
 2. Toda página e toda ação em `/painel` chama `exigirPerfil()`, `exigirFuncao()` ou `exigirAdministrador()` no início. Em `/cliente`, `exigirCliente()`. O `layout.tsx` e o `proxy.ts` não bastam.
 3. Quem protege os dados é o banco (RLS). Toda tabela nova nasce com RLS ligado e com teste em `tests/`.
-4. `supabaseAdmin()` ignora as regras do banco. Use só para contas de acesso (depois de `exigirAdministrador()`), para assinar envio e download (depois de ler o registro com a sessão da pessoa) e para gravar o formulário de contato. Nunca em componente do navegador.
+4. `supabaseAdmin()` ignora as regras do banco. Use só para contas de acesso (depois de `exigirAdministrador()`), para assinar envio e download (depois de ler o registro com a sessão da pessoa) para gravar o formulário de contato e, em `src/lib/drive.ts`, para a conexão com o Google Drive. Nunca em componente do navegador.
 5. Valide no servidor tudo o que vem de formulário, com Zod.
 6. Registros são desativados, cancelados ou arquivados, não apagados. As exceções são contatos do site (LGPD), etapas, itens de proposta em rascunho e imagens do portfólio.
 7. Use apenas dados fictícios (`@exemplo.test`). Nunca dados de clientes reais da EAU.

@@ -10,6 +10,8 @@ export default defineConfig({
   webServer: {
     command: `npm run build && npm run start -- -p ${new URL(process.env.SITE_URL!).port || 3000}`,
     url: process.env.SITE_URL,
+    // Troca o Google por respostas fictícias (tests/e2e/google-falso.mjs).
+    env: { NODE_OPTIONS: "--import ./tests/e2e/google-falso.mjs" },
     reuseExistingServer: true,
     timeout: 120_000,
   },

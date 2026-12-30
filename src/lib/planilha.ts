@@ -35,14 +35,24 @@ export function decodificar(bytes: ArrayBuffer) {
 }
 
 const simples = (v: string) => v.normalize("NFD").replace(/[\u0300-\u036f]/g, "").trim().toLowerCase();
-const COLUNAS = { codigo: ["codigo", "numero", "cod"], cliente: ["cliente", "nome"], tipo: ["tipo"], ano: ["ano"], local_arquivo: ["local", "local do arquivo", "arquivo", "caixa"] };
+export const COLUNAS = { codigo: ["codigo", "numero", "cod"], cliente: ["cliente", "nome"], tipo: ["tipo"], ano: ["ano"], local_arquivo: ["local", "local do arquivo", "arquivo", "caixa"] };
+
+export type Posicoes = Record<keyof typeof COLUNAS, number>;
+const posicoes = (cab: string[]) => {
+  const nomes = cab.map(simples);
+  return Object.fromEntries(Object.entries(COLUNAS).map(([k, v]) => [k, nomes.findIndex((n) => v.includes(n))])) as Posicoes;
+};
+/** Títulos da primeira linha e o palpite de qual coluna é qual (-1: não achou). */
+export function lerTitulos(texto: string) {
+  const cab = lerCsv(texto)[0] ?? [];
+  return { titulos: cab.map((t) => t.trim()), palpite: posicoes(cab) };
+}
 
 /** Confere a planilha inteira. Com qualquer erro, nada é importado. */
-export function lerAntigos(texto: string): { linhas: LinhaAntiga[]; erros: string[] } {
+export function lerAntigos(texto: string, escolhidas?: Posicoes): { linhas: LinhaAntiga[]; erros: string[] } {
   const [cab, ...corpo] = lerCsv(texto);
   if (!cab || corpo.length === 0) return { linhas: [], erros: ["A planilha está vazia."] };
-  const nomes = cab.map(simples);
-  const pos = Object.fromEntries(Object.entries(COLUNAS).map(([k, v]) => [k, nomes.findIndex((n) => v.includes(n))])) as Record<keyof typeof COLUNAS, number>;
+  const pos = escolhidas ?? posicoes(cab);
   const faltam = (["codigo", "cliente", "tipo"] as const).filter((k) => pos[k] < 0);
   if (faltam.length) return { linhas: [], erros: [`Faltam as colunas: ${faltam.join(", ")}.`] };
   if (corpo.length > LIMITE_LINHAS) return { linhas: [], erros: [`Envie no máximo ${LIMITE_LINHAS} linhas por vez.`] };

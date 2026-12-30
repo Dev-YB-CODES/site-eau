@@ -29,6 +29,14 @@ Para guardar o histórico do código: `git init`, `git add .` e `git commit -m "
 | `npm run build` | Conferir a versão de produção |
 | `npm run test:e2e` | Testar no navegador (Edge). Exige um Supabase local, que roda com Docker |
 
+## Google Drive
+
+O administrador conecta o Drive da empresa em **Painel > Configurações > Google Drive**, sem mexer no código nem no `.env.local`. A tela traz o passo a passo: criar uma conta de serviço no Google Cloud, enviar o arquivo da chave, compartilhar a pasta de projetos com essa conta como Leitor e colar o link.
+
+- O sistema só lê o Drive. Cada projeto mostra a pasta ligada a ele, e dá para importar projetos a partir das pastas ou de uma Planilha Google.
+- A chave fica cifrada no banco com um segredo derivado de `SUPABASE_SECRET_KEY`. Se essa variável mudar, envie a chave do Google de novo.
+- A cópia de segurança não inclui a conexão. Depois de restaurar, conecte de novo.
+
 ## Portfólio, fotos e 3D
 
 O portfólio começa vazio e a página Projetos avisa isso ao visitante. Quando o material chegar, abra **Painel > Conteúdo do site > Novo projeto do portfólio**, envie as fotos e as imagens em 3D e mude a situação para Publicado. Também há um campo para o link de um modelo em 3D navegável. Não é preciso mexer no código.

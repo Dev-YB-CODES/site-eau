@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Campo, Formulario } from "@/components/formulario";
-import { Abrir, BotaoLink, Cabecalho, Ficha, Item, Lista, Secao, Selo } from "@/components/tela";
+import { LigarPasta, PastaDrive } from "@/components/pasta-drive";
+import { Abrir, BotaoLink, Cabecalho, Ficha, Item, Lista, parametro, Secao, Selo } from "@/components/tela";
 import { ler } from "@/lib/banco";
 import { atendeClientes, criaProjetos, ehAdministrador, ehEscritorio } from "@/lib/permissoes";
 import { idDaRota } from "@/lib/rota";
@@ -14,7 +16,7 @@ import { CamposCliente } from "../campos";
 
 export const metadata: Metadata = { title: "Cliente" };
 
-export default async function Cliente({ params }: PageProps<"/painel/clientes/[id]">) {
+export default async function Cliente({ params, searchParams }: PageProps<"/painel/clientes/[id]">) {
   const eu = await exigirPerfil();
   const id = await idDaRota(params);
   const db = await supabaseDaSessao();
@@ -54,6 +56,15 @@ export default async function Cliente({ params }: PageProps<"/painel/clientes/[i
           {projetos.map((p) => <Item key={p.id} href={`/painel/projetos/${p.id}`} titulo={`${p.codigo} ${p.nome}`} lado={SITUACAO_PROJETO[p.situacao]} />)}
         </Lista>
       </Secao>
+      {/* A pasta do cliente pode ter vários projetos: só quem vê todos os projetos abre. */}
+      {escritorio && (c.pasta_drive || ehAdministrador(eu.funcao)) && (
+        <Secao titulo="Pasta no Google Drive" id="drive">
+          {c.pasta_drive
+            ? <Suspense fallback={<p className="text-grafite">Abrindo a pasta…</p>}><PastaDrive raiz={c.pasta_drive} atual={parametro((await searchParams).pasta)} base={`/painel/clientes/${id}`} /></Suspense>
+            : <p className="text-grafite">Nenhuma pasta do Drive ligada a este cliente.</p>}
+          {ehAdministrador(eu.funcao) && <LigarPasta tabela="clientes" id={id} pasta={c.pasta_drive} />}
+        </Secao>
+      )}
       {propostas && (
         <Secao titulo="Propostas">
           <Lista vazio="Nenhuma proposta para este cliente.">

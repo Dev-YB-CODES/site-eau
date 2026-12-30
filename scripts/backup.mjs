@@ -8,6 +8,7 @@ const { NEXT_PUBLIC_SUPABASE_URL: url, SUPABASE_SECRET_KEY: chave } = process.en
 if (!url || !chave) throw new Error("Falta NEXT_PUBLIC_SUPABASE_URL ou SUPABASE_SECRET_KEY no .env.local");
 const db = createClient(url, chave, { auth: { persistSession: false } });
 
+// drive_conexao fica de fora: guarda uma credencial. Depois de restaurar, conecte o Drive de novo.
 const TABELAS = [
   "perfis", "clientes", "acessos_cliente", "contatos_site", "tipos_projeto", "projetos", "projeto_equipe", "etapas", "tarefas", "visitas",
   "pendencias", "arquivos", "servicos", "portfolio", "portfolio_imagens", "cursos", "turmas", "inscricoes", "propostas",

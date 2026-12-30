@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { EnviarArquivo } from "@/components/envio";
 import { AreaTexto, Campo, Formulario, Selecao } from "@/components/formulario";
-import { Abrir, Cabecalho, Ficha, Item, Lista, Secao, Selo } from "@/components/tela";
+import { LigarPasta, PastaDrive } from "@/components/pasta-drive";
+import { Abrir, Cabecalho, Ficha, Item, Lista, parametro, Secao, Selo } from "@/components/tela";
 import { ler } from "@/lib/banco";
 import { opcoesTecnicos } from "@/lib/opcoes";
 import { editaProjeto, ehAdministrador } from "@/lib/permissoes";
@@ -22,7 +24,8 @@ export const metadata: Metadata = { title: "Projeto" };
 export default async function Projeto({ params, searchParams }: PageProps<"/painel/projetos/[id]">) {
   const eu = await exigirPerfil();
   const id = await idDaRota(params);
-  const guardados = (await searchParams).guardados === "sim";
+  const busca = await searchParams;
+  const guardados = busca.guardados === "sim";
   const db = await supabaseDaSessao();
   const [p, etapas, tarefas, arquivos, visitas, pendencias, equipe, pessoas] = await Promise.all([
     db.from("projetos").select("*, clientes(id, nome), tipos_projeto(nome), responsavel:perfis!projetos_responsavel_id_fkey(nome)").eq("id", id).maybeSingle().then(ler),
@@ -164,6 +167,15 @@ export default async function Projeto({ params, searchParams }: PageProps<"/pain
           </div>
         )}
       </Secao>
+
+      {(p.pasta_drive || ehAdministrador(eu.funcao)) && (
+        <Secao titulo="Pasta no Google Drive" id="drive">
+          {p.pasta_drive
+            ? <Suspense fallback={<p className="text-grafite">Abrindo a pasta…</p>}><PastaDrive raiz={p.pasta_drive} atual={parametro(busca.pasta)} base={`/painel/projetos/${id}`} /></Suspense>
+            : <p className="text-grafite">Nenhuma pasta do Drive ligada a este projeto.</p>}
+          {ehAdministrador(eu.funcao) && <LigarPasta tabela="projetos" id={id} pasta={p.pasta_drive} />}
+        </Secao>
+      )}
 
       <Secao titulo="Visitas de obra" id="visitas">
         <Lista vazio="Nenhuma visita registrada.">

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Campo, Formulario, Marcar } from "@/components/formulario";
-import { Cabecalho } from "@/components/tela";
+import { BotaoLink, Cabecalho } from "@/components/tela";
 import { exigirAdministrador } from "@/lib/sessao";
 import { importar } from "./acoes";
 
@@ -10,7 +10,10 @@ export default async function Importar() {
   await exigirAdministrador();
   return (
     <div className="max-w-2xl">
-      <Cabecalho titulo="Importar projetos antigos" volta={["/painel/projetos", "Projetos"]} />
+      <Cabecalho titulo="Importar projetos antigos" volta={["/painel/projetos", "Projetos"]}>
+        <BotaoLink tipo="secundario" href="/painel/projetos/drive">Pastas do Drive</BotaoLink>
+        <BotaoLink tipo="secundario" href="/painel/projetos/importar/drive">Planilha do Drive</BotaoLink>
+      </Cabecalho>
       <div className="mb-8 space-y-3">
         <p>No Excel, monte uma planilha com estas colunas na primeira linha e salve como CSV:</p>
         <p className="overflow-x-auto bg-papel p-4 font-mono text-sm whitespace-pre">codigo;cliente;tipo;ano;local{"\n"}1995-014;Maria Exemplo;Arquitetura;1995;Caixa 3</p>
